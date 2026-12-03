@@ -98,7 +98,8 @@ def train_epoch(model, loader, opt, device):
     model.train()
     tot, n = 0.0, 0
     for x, y in loader:
-        x, y = x.to(device), y.to(device) / model.scale
+        x = x.to(device, non_blocking=True)
+        y = y.to(device, non_blocking=True) / model.scale
         loss = nll_huber(model(photometric(x)), y)
         opt.zero_grad(set_to_none=True)
         loss.backward()
@@ -115,10 +116,10 @@ def evaluate(model, loader, device):
     model.eval()
     err, n = 0, 0
     for x, y in loader:
-        mu, _ = model.predict(x.to(device))
-        err = err + (mu - y.to(device)).abs().sum(0)
+        mu, _ = model.predict(x.to(device, non_blocking=True))
+        err = err + (mu - y.to(device, non_blocking=True)).abs().sum(0)
         n += len(x)
-    return dict(zip(model.targets, (err / n).tolist()))
+    return dict(zip(model.targets, (err / n).cpu().tolist()))
 
 
 if __name__ == "__main__":

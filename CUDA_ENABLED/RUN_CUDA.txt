@@ -1,0 +1,22 @@
+CUDA training on Windows
+
+From the repository root, install the CUDA dependencies:
+  python -m venv .venv
+  .\.venv\Scripts\python.exe -m pip install -r .\CUDA_ENABLED\requirements-gpu.txt
+
+For this workspace, the environment is already installed. Start training with:
+  cd CUDA_ENABLED
+  ..\.venv\Scripts\python.exe train.py
+
+The startup message identifies the NVIDIA GPU, CUDA runtime, and PyTorch build.
+Training requires CUDA and stops if it is unavailable.
+
+To generate example images from inside CUDA_ENABLED:
+  ..\.venv\Scripts\python.exe generator.py --preview
+
+Training generates synthetic training and validation samples in memory; no
+external dataset is required. Edit LinkConfig in generator.py to match the
+actual part dimensions; its current dimensions are placeholders.
+
+The existing preview.png and side_branch.pt are included. Training saves the
+best weights as side_branch.pt or top_branch.pt in its working directory.

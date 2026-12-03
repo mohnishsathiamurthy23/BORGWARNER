@@ -1,6 +1,6 @@
 """train.py - train one CNN branch on synthetic data and compare it with a predict-zero baseline.
 
-Run:  python train.py        (needs branches.py and generator.py in the same folder)
+Run:  python train.py        (requires CUDA-enabled PyTorch and an NVIDIA GPU)
 Ratio < 1.0 for a target means the model beats always predicting 0 for that target.
 """
 import time
@@ -35,12 +35,28 @@ def baseline(n, seed, view, cfg):
     return np.abs(Y).mean(0)
 
 
+def training_device():
+    """Require CUDA so training cannot silently fall back to the CPU."""
+    if not torch.cuda.is_available():
+        raise SystemExit(
+            "CUDA is unavailable in this Python environment.\n"
+            f"Installed PyTorch: {torch.__version__}; CUDA build: {torch.version.cuda}\n"
+            "From the repository root, install the CUDA dependencies using:\n"
+            r"  .\.venv\Scripts\python.exe -m pip install -r CUDA_ENABLED\requirements-gpu.txt"
+        )
+    dev = torch.device("cuda:0")
+    print(f"Training device: {torch.cuda.get_device_name(dev)} "
+          f"(CUDA {torch.version.cuda}, PyTorch {torch.__version__})", flush=True)
+    return dev
+
+
 if __name__ == "__main__":
-    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    dev = training_device()
     cfg = LinkConfig(px_mm=0.04, side_hw=(192, 304), top_hw=(208, 304)) if QUICK else LinkConfig()
     tr = DataLoader(cache(PairedLinks(N_TRAIN, seed=0, view=VIEW, cfg=cfg, defect_rate=TRAIN_DEFECT_RATE),
-                          "train"), batch_size=BATCH, shuffle=True)
-    va = DataLoader(cache(PairedLinks(N_VAL, seed=1000, view=VIEW, cfg=cfg), "validation"), batch_size=BATCH)
+                          "train"), batch_size=BATCH, shuffle=True, pin_memory=True)
+    va = DataLoader(cache(PairedLinks(N_VAL, seed=1000, view=VIEW, cfg=cfg), "validation"),
+                    batch_size=BATCH, pin_memory=True)
 
     model = (SideNet() if VIEW == "side" else TopNet()).to(dev)
     base = dict(zip(model.targets, baseline(N_VAL, 1000, VIEW, cfg)))
@@ -61,5 +77,6 @@ if __name__ == "__main__":
               flush=True)
         if mean_ratio < best:
             best = mean_ratio
-            torch.save(model.state_dict(), f"{VIEW}_branch.pt")
+            torch.save({k: v.detach().cpu() for k, v in model.state_dict().items()},
+                       f"{VIEW}_branch.pt")
     print(f"best mean ratio {best:.2f}; weights saved to {VIEW}_branch.pt")
