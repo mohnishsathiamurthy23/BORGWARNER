@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TwinView MicroGauge · Synthetic Line</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brandmark">B</span><div><strong>TWINVIEW <em>MICROGAUGE</em></strong><small>Timing-chain inspection simulator</small></div></div>
+      <div class="status"><span class="pulse"></span> LOCAL · SYNTHETIC DEMO</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div><p class="eyebrow">INSPECTION LINE / STATION 01</p><h1>Live vision inspection <span>· OK / NG</span></h1><p class="lede">Camera regions, measurement overlays, and check-by-check results for each synthetic timing-chain link.</p></div>
+        <div class="hero-note"><span>DEMO MODE</span><p>Illustrative dimensions and limits. No physical sorter is connected.</p></div>
+      </section>
+
+      <section class="metrics" aria-label="Line totals">
+        <div class="metric"><span>PROCESSED</span><strong id="processed">0 <small>/ 0</small></strong></div>
+        <div class="metric ok"><span>OK BIN</span><strong id="ok-count">0</strong></div>
+        <div class="metric ng"><span>NG BIN</span><strong id="ng-count">0</strong></div>
+        <div class="metric"><span>INSPECTION ENGINE</span><strong class="engine" id="engine">Geometry</strong></div>
+      </section>
+
+      <section class="vision-console" id="vision-console" aria-label="Camera inspection monitor">
+        <div class="vision-header"><div><span class="vision-title">INSPECTION MONITOR</span><span class="vision-divider">/</span><strong id="vision-link">WAITING FOR LINK</strong></div><div class="vision-live"><i></i> SIMULATED CAMERA FEEDS</div></div>
+        <div class="vision-grid">
+          <div class="camera-panel"><div class="camera-heading"><strong>CAM 01 <span>TOP VIEW</span></strong><small>PLATE · BORE · PITCH</small></div>
+            <div class="feed" id="frame-top-left"><div class="feed-tag">ROI 01 / LEFT BUSH</div><img id="feed-top-left" alt="Top left synthetic inspection region"><svg class="vision-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="14" y="12" width="72" height="76"/><circle cx="50" cy="50" r="22"/><path d="M50 42v16M42 50h16"/></svg><span class="feed-result" id="result-top-left">AWAITING SCAN</span></div>
+            <div class="feed" id="frame-top-right"><div class="feed-tag">ROI 02 / RIGHT BUSH</div><img id="feed-top-right" alt="Top right synthetic inspection region"><svg class="vision-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="14" y="12" width="72" height="76"/><circle cx="50" cy="50" r="22"/><path d="M50 42v16M42 50h16"/></svg><span class="feed-result" id="result-top-right">AWAITING SCAN</span></div>
+          </div>
+          <div class="camera-panel"><div class="camera-heading"><strong>CAM 02 <span>SIDE VIEW</span></strong><small>GAP · BUSH · TILT</small></div>
+            <div class="feed" id="frame-side-left"><div class="feed-tag">ROI 03 / LEFT PROFILE</div><img id="feed-side-left" alt="Side left synthetic inspection region"><svg class="vision-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="14" y="12" width="72" height="76"/><path d="M50 42v16M42 50h16M24 30h52M24 70h52"/></svg><span class="feed-result" id="result-side-left">AWAITING SCAN</span></div>
+            <div class="feed" id="frame-side-right"><div class="feed-tag">ROI 04 / RIGHT PROFILE</div><img id="feed-side-right" alt="Side right synthetic inspection region"><svg class="vision-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="14" y="12" width="72" height="76"/><path d="M50 42v16M42 50h16M24 30h52M24 70h52"/></svg><span class="feed-result" id="result-side-right">AWAITING SCAN</span></div>
+          </div>
+          <div class="judge-panel"><div class="judge-heading">JUDGED LIST <span>LIVE</span></div><div class="judge-group"><h3>CAM 01 / TOP VIEW</h3><div id="judged-top" class="judge-list"></div></div><div class="judge-group"><h3>CAM 02 / SIDE VIEW</h3><div id="judged-side" class="judge-list"></div></div><div class="judge-final"><small>FINAL SORT DECISION</small><strong id="judge-decision">PENDING</strong></div></div>
+        </div>
+        <div class="vision-footer"><span><i class="vision-dot"></i> TOP AND SIDE / SYNTHETIC / ROI GUIDES</span><span id="vision-status">READY FOR FIRST LINK</span><span>PIXEL SCALE 0.04 mm / DEMO</span></div>
+      </section>
+
+      <section class="line-panel">
+        <div class="panel-title"><div><p class="eyebrow">LIVE SIMULATION</p><h2>Conveyor and sort gate</h2></div><span class="line-state" id="line-state">READY</span></div>
+        <div class="conveyor" id="conveyor">
+          <div class="rail-label input-label">INFEED</div><div class="rail-label scan-label">TWIN CAMERA SCAN</div>
+          <div class="scan-zone"><span class="scan-beam"></span><span class="scan-caption">TOP + SIDE</span></div>
+          <div class="belt"></div>
+          <div class="part-layer" id="part-layer"></div>
+          <div class="branch branch-ok"><div class="bin-icon">✓</div><strong>OK</strong><small>ACCEPT</small></div>
+          <div class="branch branch-ng"><div class="bin-icon">×</div><strong>NG</strong><small>REJECT</small></div>
+        </div>
+        <div class="controls"><div><button id="start" class="primary">▶ Start line</button><button id="step">Step one</button><button id="reset">↺ Reset</button></div><div class="speed"><label for="speed">SPEED</label><input id="speed" type="range" min="1" max="5" value="3"><span id="speed-label">3×</span></div></div>
+      </section>
+
+      <section class="detail-grid">
+        <div class="card inspection-card"><div class="card-head"><div><p class="eyebrow">LATEST LINK</p><h2 id="link-title">Waiting for a link</h2></div><span class="decision pending" id="decision">—</span></div><div class="views"><div><span>TOP CAMERA</span><img id="top-view" alt="Top camera image of current synthetic link"></div><div><span>SIDE CAMERA</span><img id="side-view" alt="Side camera image of current synthetic link"></div></div><p class="reason" id="reason">Press Start line or Step one to inspect a link.</p><div id="visual-scores" class="visual-scores"></div></div>
+        <div class="card measure-card"><div class="card-head"><div><p class="eyebrow">MEASUREMENT RECORD</p><h2>Dimension checks</h2></div><span class="unit">mm / deg</span></div><div id="measurements" class="measurements"><p class="empty">Measurements appear here after inspection.</p></div></div>
+      </section>
+
+      <section class="history card"><div class="card-head"><div><p class="eyebrow">SORT TRACE</p><h2>Recent decisions</h2></div><span class="unit">LOCAL ENGINE</span></div><div id="history-list" class="history-list"><p class="empty">No links inspected yet.</p></div></section>
+    </main>
+    <footer>SYNTHETIC TRAINING AND UI DEMO · Placeholder part geometry and limits · No PLC output</footer>
+  </div>
+</body>
+</html>

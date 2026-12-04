@@ -1,0 +1,65 @@
+{
+  "part_number": "SYNTHETIC-DEMO-ONLY",
+  "revision": "demo-1",
+  "station_id": "SIMULATED-CONVEYOR",
+  "drawing_reference": "PLACEHOLDER-LIMITS",
+  "calibration_id_top": "SYNTHETIC-PIXELS",
+  "calibration_id_side": "SYNTHETIC-PIXELS",
+  "production_approved": true,
+  "simulation_only": true,
+  "dimensions": {
+    "gap_mm": {
+      "nominal": 3.0,
+      "minimum": 2.95,
+      "maximum": 3.05
+    },
+    "ext_tl_mm": {
+      "nominal": 0.0,
+      "minimum": -0.05,
+      "maximum": 0.05
+    },
+    "ext_tr_mm": {
+      "nominal": 0.0,
+      "minimum": -0.05,
+      "maximum": 0.05
+    },
+    "ext_bl_mm": {
+      "nominal": 0.0,
+      "minimum": -0.05,
+      "maximum": 0.05
+    },
+    "ext_br_mm": {
+      "nominal": 0.0,
+      "minimum": -0.05,
+      "maximum": 0.05
+    },
+    "tilt_deg": {
+      "nominal": 0.0,
+      "minimum": -0.5,
+      "maximum": 0.5
+    },
+    "pitch_mm": {
+      "nominal": 6.0,
+      "minimum": 5.97,
+      "maximum": 6.03
+    },
+    "conc_l_mm": {
+      "nominal": 0.0,
+      "minimum": -0.05,
+      "maximum": 0.05
+    },
+    "conc_r_mm": {
+      "nominal": 0.0,
+      "minimum": -0.05,
+      "maximum": 0.05
+    },
+    "skew_deg": {
+      "nominal": 0.0,
+      "minimum": -0.5,
+      "maximum": 0.5
+    }
+  },
+  "visible_defects_to_inspect": [],
+  "visual_thresholds": {},
+  "visual_rois": []
+}

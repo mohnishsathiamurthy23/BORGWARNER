@@ -1,0 +1,27 @@
+{
+  "part_number": null,
+  "revision": null,
+  "station_id": null,
+  "drawing_reference": null,
+  "calibration_id_top": null,
+  "calibration_id_side": null,
+  "line_takt_ms": null,
+  "trigger_to_rejector_ms": null,
+  "dimensions": {
+    "gap_mm": {"nominal": null, "minimum": null, "maximum": null},
+    "ext_tl_mm": {"nominal": null, "minimum": null, "maximum": null},
+    "ext_tr_mm": {"nominal": null, "minimum": null, "maximum": null},
+    "ext_bl_mm": {"nominal": null, "minimum": null, "maximum": null},
+    "ext_br_mm": {"nominal": null, "minimum": null, "maximum": null},
+    "tilt_deg": {"nominal": null, "minimum": null, "maximum": null},
+    "pitch_mm": {"nominal": null, "minimum": null, "maximum": null},
+    "conc_l_mm": {"nominal": null, "minimum": null, "maximum": null},
+    "conc_r_mm": {"nominal": null, "minimum": null, "maximum": null},
+    "skew_deg": {"nominal": null, "minimum": null, "maximum": null}
+  },
+  "visible_defects_to_inspect": [],
+  "visual_thresholds": {},
+  "visual_rois": [],
+  "review_policy": "quarantine_or_reject",
+  "production_approved": false
+}

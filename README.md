@@ -12,3 +12,5 @@
 <p align="center">
   <img src="image_2026-12-03_113025046.png" alt="Banner" width="600">
 </p>
+
+See [TIMING_CHAIN_INSPECTION](TIMING_CHAIN_INSPECTION/README.md) for the proposed per-link defect inspection architecture and the connected and fully offline implementation plans.

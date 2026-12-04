@@ -1,3 +1,11 @@
 .venv/
+.venv-edge/
 __pycache__/
 *.py[cod]
+TIMING_CHAIN_INSPECTION/artifacts/*
+!TIMING_CHAIN_INSPECTION/artifacts/demo_visual.onnx
+!TIMING_CHAIN_INSPECTION/artifacts/demo_visual.pt
+TIMING_CHAIN_INSPECTION/data/*
+!TIMING_CHAIN_INSPECTION/data/demo/
+!TIMING_CHAIN_INSPECTION/data/visual_demo.npz
+*.sqlite3
